@@ -1,13 +1,12 @@
-'use client';
 
-import { useLang } from '@/context/LangContext';
+import { CiteBadge } from './CitationBadge';
+import { ko as content } from '@/content/ko';
 
 type Props = {
   id: 'fusion-bootstrap' | 'dyson-partial' | 'self-sourcing';
 };
 
 export function Bridge({ id }: Props) {
-  const { content } = useLang();
   const bridge = content.bridges.find((b) => b.id === id);
   if (!bridge) return null;
 
@@ -20,7 +19,7 @@ export function Bridge({ id }: Props) {
     >
       <div className="rounded-md border border-[var(--border)] bg-[var(--bg-elev)] p-6 border-l-2 border-l-[var(--accent)]">
         <div className="text-mono text-xs uppercase tracking-wider text-[var(--fg-dim)]">
-          Bridge · {bridge.anchor_year_from}→{bridge.anchor_year_to}
+          전환　{bridge.anchor_year_from}→{bridge.anchor_year_to}
         </div>
         <h3
           id={`bridge-${bridge.id}-title`}
@@ -32,12 +31,10 @@ export function Bridge({ id }: Props) {
         {bridge.citation_keys.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2 items-center">
             <span className="text-mono text-xs uppercase text-[var(--fg-dim)]">
-              cites
+              근거
             </span>
             {bridge.citation_keys.map((k) => (
-              <span key={k} className="cite">
-                {k}
-              </span>
+              <CiteBadge key={k} citationKey={k} />
             ))}
           </div>
         )}

@@ -1,4 +1,3 @@
-'use client';
 
 import type { TimelineBlockContent } from '@/types/content';
 import { CiteBadge } from './CitationBadge';
@@ -20,14 +19,14 @@ export function TimelineBlock({ block, index }: Props) {
     <article
       id={`t-${block.year}`}
       aria-labelledby={`t-${block.year}-title`}
-      className="border-t border-[var(--border-soft)] pt-12"
+      className="chapter"
     >
       <div className="prose-col">
         <div className="flex items-baseline gap-4 flex-wrap">
           <span className="text-mono text-xs uppercase tracking-[0.18em] text-[var(--fg-dim)]">
-            §5.{index + 1}
+            {block.year === 2056 ? '에필로그 · 허구' : 'SCENE 0' + (index + 1)}
           </span>
-          <span className="text-mono text-sm text-[var(--warn)]">{block.year}</span>
+          <span className="story-year">{block.year}</span>
         </div>
         <h2 id={`t-${block.year}-title`} className="mt-2">
           {block.title}
@@ -50,7 +49,7 @@ export function TimelineBlock({ block, index }: Props) {
                 metricLabel === 'source' ? 'label-source' : 'label-extrapolation'
               }
             >
-              {metricLabel}
+              {metricLabel === 'source' ? 'L4 추정치' : '저자 가정'}
             </span>
           </div>
           <div className="metric-label">
@@ -59,7 +58,7 @@ export function TimelineBlock({ block, index }: Props) {
           </div>
         </div>
 
-        <div className="mt-6 space-y-4">
+        <div className="story-text mt-6 space-y-4">
           {bodyToParagraphs(block.body).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -73,7 +72,7 @@ export function TimelineBlock({ block, index }: Props) {
         {block.footnotes.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-2 items-center">
             <span className="text-mono text-xs uppercase text-[var(--fg-dim)]">
-              footnotes
+              근거
             </span>
             {block.footnotes.map((f) => (
               <CiteBadge key={f} citationKey={f} />

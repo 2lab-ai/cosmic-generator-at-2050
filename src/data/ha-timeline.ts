@@ -8,7 +8,7 @@ export const haTimeline: HAEpoch[] = [
     name_en: 'Stone Tools (Oldowan)',
     years_ago: 3000000,
     years_since_prev: null,
-    description_ko: '최초의 의도적 도구. 추상화 레벨 0→1 전환.',
+    description_ko: '석기를 통한 도구 사용의 예.',
     citation_key: 'L5.S2.1.epoch0',
   },
   {
@@ -16,7 +16,7 @@ export const haTimeline: HAEpoch[] = [
     name_en: 'Language',
     years_ago: 200000,
     years_since_prev: 2800000,
-    description_ko: '심볼 추상화. 호모 사피엔스 등장과 함께.',
+    description_ko: '언어를 통한 지식 전달.',
     citation_key: 'L5.S2.1.epoch1',
   },
   {
@@ -32,7 +32,7 @@ export const haTimeline: HAEpoch[] = [
     name_en: 'Printing',
     years_ago: 500,
     years_since_prev: 4500,
-    description_ko: '복제 비용 O(1) 근사. 지식 병렬 배포.',
+    description_ko: '인쇄를 통한 지식 확산.',
     citation_key: 'L5.S2.1.epoch3',
   },
   {
@@ -64,7 +64,7 @@ export const haTimeline: HAEpoch[] = [
     name_en: 'Internet',
     years_ago: 40,
     years_since_prev: 40,
-    description_ko: '계산 노드 전역 그래프. 정보 전파 O(log N).',
+    description_ko: '네트워크를 통한 정보 교환.',
     citation_key: 'L5.S2.1.epoch7',
   },
   {

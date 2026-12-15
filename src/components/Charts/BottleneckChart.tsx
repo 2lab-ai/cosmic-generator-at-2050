@@ -1,102 +1,95 @@
 'use client';
 
+import { useState } from 'react';
 import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
 } from 'recharts';
 import { bottlenecks } from '@/data/bottlenecks';
+import { ChartFrame, ChartTip, axis, years, powerScale, margin } from './ChartParts';
 
-// Normalize the 3 axes to 0..1 for visual comparison on a single chart.
-// - energy_norm = log10(energy_tw) mapped into [0, 1] over the observed range
-// - fab_norm    = chip_fab_self_replicating (already 0..1)
-// - loop_norm   = 1 - clamp(log10(hours) - minLog) / range — shorter = better, so invert
-const energyLogs = bottlenecks.map((b) => Math.log10(b.energy_tw));
-const energyMin = Math.min(...energyLogs);
-const energyMax = Math.max(...energyLogs);
-const loopLogs = bottlenecks.map((b) => Math.log10(b.self_improvement_loop_hours));
-const loopMin = Math.min(...loopLogs);
-const loopMax = Math.max(...loopLogs);
-
-const data = bottlenecks.map((b) => ({
-  year: b.year,
-  energy: (Math.log10(b.energy_tw) - energyMin) / (energyMax - energyMin || 1),
-  fab: b.chip_fab_self_replicating,
-  loop:
-    1 -
-    (Math.log10(b.self_improvement_loop_hours) - loopMin) / (loopMax - loopMin || 1),
+const data = bottlenecks.map((row) => ({
+  year: row.year,
+  watts: row.energy_tw * 1e12,
+  fab: row.chip_fab_self_replicating,
+  hours: row.self_improvement_loop_hours,
 }));
 
+function formatDuration(hours: number) {
+  if (hours < 1 / 60) return `${Math.round(hours * 3600)}초`;
+  if (hours < 1) return `${Math.round(hours * 60)}분`;
+  if (hours >= 24 && hours % 24 === 0) return `${hours / 24}일`;
+  return `${hours}시간`;
+}
+
+const metrics = [
+  { key: 'watts' as const, name: '전력', color: 'var(--accent)', axis: powerScale },
+  {
+    key: 'fab' as const, name: '팹 자립도', color: 'var(--source)',
+    axis: {
+      scale: 'linear' as const, domain: [0, 1], ticks: [0, 0.25, 0.5, 0.75, 1],
+      tickFormatter: (v: number) => v.toFixed(2),
+    },
+  },
+  {
+    key: 'hours' as const, name: '자기 개선 주기', color: 'var(--warn)',
+    axis: {
+      scale: 'log' as const, domain: [0.008, 3000], ticks: [0.01, 0.1, 1, 6, 24, 168, 720, 2160],
+      tickFormatter: formatDuration,
+    },
+  },
+];
+
 export function BottleneckChart() {
+  const [selected, setSelected] = useState(0);
+  const metric = metrics[selected];
+  const format = metric.axis.tickFormatter;
   return (
-    <div style={{ width: '100%', height: 320 }}>
-      <ResponsiveContainer>
-        <LineChart data={data} margin={{ top: 10, right: 30, bottom: 10, left: 20 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border-soft)" />
-          <XAxis
-            dataKey="year"
-            tick={{ fill: 'var(--fg-muted)', fontSize: 11, fontFamily: 'var(--mono)' }}
-            stroke="var(--border)"
-          />
-          <YAxis
-            domain={[0, 1]}
-            tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
-            tick={{ fill: 'var(--fg-muted)', fontSize: 11, fontFamily: 'var(--mono)' }}
-            stroke="var(--border)"
-          />
+    <div className="mt-4">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="연도별 지표">
+        {metrics.map((m, i) => (
+          <button
+            type="button" key={m.key} aria-pressed={i === selected}
+            onClick={() => setSelected(i)}
+            className="min-h-10 rounded border border-[var(--border)] px-3 text-sm text-[var(--fg-muted)] hover:text-[var(--fg)]"
+            style={i === selected ? { color: m.color, borderColor: m.color, background: 'var(--bg-elev)' } : undefined}
+          >
+            {m.name}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 text-sm text-[var(--fg-muted)]" aria-live="polite">
+        2026년 {format(data[0][metric.key])} → 2056년 {format(data[data.length - 1][metric.key])}
+      </div>
+      <ChartFrame y={metric.name + (metric.key === 'fab' ? ' · 가정한 지수' : ' · 로그 눈금')} x="시나리오 연도">
+        <LineChart data={data} margin={margin} key={metric.key}>
+          <CartesianGrid vertical={false} stroke="var(--border-soft)" />
+          <XAxis {...axis} {...years} />
+          <YAxis {...axis} {...metric.axis} width={54} />
           <Tooltip
-            contentStyle={{
-              background: 'var(--bg-elev)',
-              border: '1px solid var(--border)',
-              fontFamily: 'var(--mono)',
-              fontSize: '0.82rem',
-            }}
-            formatter={(v, name) => [
-              `${(Number(v) * 100).toFixed(0)}%`,
-              name,
-            ]}
-          />
-          <Legend
-            wrapperStyle={{
-              fontFamily: 'var(--mono)',
-              fontSize: 11,
-              color: 'var(--fg-muted)',
-            }}
-          />
-          <Line
-            type="monotone"
-            dataKey="energy"
-            stroke="var(--accent)"
-            name="Energy (log-norm TW)"
-            strokeWidth={2}
-            dot={{ r: 3 }}
             isAnimationActive={false}
+            content={({ active, payload }) => {
+              const d = payload?.[0]?.payload as (typeof data)[number] | undefined;
+              if (!active || !d) return null;
+              return (
+                <ChartTip title={`${d.year}년 가정`}>
+                  {metrics.map((m) => (
+                    <div key={m.key} className="flex justify-between gap-3"
+                      style={{ color: m.key === metric.key ? metric.color : undefined }}>
+                      <span>{m.name}</span>
+                      <span>{m.axis.tickFormatter(d[m.key])}</span>
+                    </div>
+                  ))}
+                </ChartTip>
+              );
+            }}
           />
           <Line
-            type="monotone"
-            dataKey="fab"
-            stroke="var(--source)"
-            name="Self-replicating fab"
-            strokeWidth={2}
-            dot={{ r: 3 }}
-            isAnimationActive={false}
-          />
-          <Line
-            type="monotone"
-            dataKey="loop"
-            stroke="var(--extrapolation)"
-            name="Self-improve loop (inv. hours)"
-            strokeWidth={2}
-            dot={{ r: 3 }}
+            type="linear" dataKey={metric.key} name={metric.name}
+            stroke={metric.color} strokeWidth={2} dot={{ r: 3, fill: 'var(--bg)' }}
             isAnimationActive={false}
           />
         </LineChart>
-      </ResponsiveContainer>
+      </ChartFrame>
     </div>
   );
 }

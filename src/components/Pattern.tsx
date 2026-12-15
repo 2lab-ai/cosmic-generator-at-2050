@@ -1,6 +1,5 @@
-'use client';
 
-import { useLang } from '@/context/LangContext';
+import { ko as content } from '@/content/ko';
 import { haTimeline } from '@/data/ha-timeline';
 import { HACompressionChart } from './Charts/HACompressionChart';
 import { CiteBadge } from './CitationBadge';
@@ -12,12 +11,11 @@ function formatYears(y: number): string {
 }
 
 export function Pattern() {
-  const { content } = useLang();
   return (
-    <section id="pattern" aria-labelledby="pattern-title">
+    <div className="mt-16" id="pattern" aria-labelledby="pattern-title">
       <div className="wide-col">
         <div className="text-mono text-xs uppercase tracking-wider text-[var(--fg-dim)] mb-3">
-          §2 · The Pattern
+          기술사 연대 예시
         </div>
         <h2 id="pattern-title">{content.pattern.title}</h2>
         <p className="mt-4 max-w-[720px]">{content.pattern.intro}</p>
@@ -31,7 +29,7 @@ export function Pattern() {
                 <th className="text-right">{content.pattern.table_headers.years_ago}</th>
                 <th className="text-right">{content.pattern.table_headers.years_since_prev}</th>
                 <th className="text-right">{content.pattern.table_headers.compression}</th>
-                <th>cite</th>
+                <th>근거</th>
               </tr>
             </thead>
             <tbody>
@@ -69,11 +67,11 @@ export function Pattern() {
         <div className="mt-8">
           <HACompressionChart />
           <div className="chart-caption">
-            <span className="label-source">source</span>
+            <span className="label-extrapolation">저자 해석</span>
             <span>{content.pattern.chart_caption}</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

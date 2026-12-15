@@ -50,26 +50,6 @@ export type ContentDict = {
   disclaimer: {
     title: string;
     body: string;
-    dismiss_label: string;
-  };
-  nav: {
-    hero: string;
-    intro: string;
-    pattern: string;
-    prior_art: string;
-    milestones: string;
-    timeline: string;
-    charts: string;
-    sources: string;
-    prereq: string;
-  };
-  hero: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    author: string;
-    date: string;
-    cta: string;
   };
   intro: {
     title: string;
@@ -114,16 +94,6 @@ export type ContentDict = {
       compression: string;
     };
   };
-  prior_art: {
-    title: string;
-    intro: string;
-    readme_quote_title: string;
-    readme_quote: string;
-    files_title: string;
-    stopped_at_title: string;
-    stopped_at_body: string;
-    screenshot_placeholder: string;
-  };
   milestones: {
     title: string;
     intro: string;
@@ -146,7 +116,6 @@ export type ContentDict = {
   charts_section: {
     title: string;
     intro: string;
-    ha_compression: { title: string; caption: string };
     energy_per_hal: { title: string; caption: string };
     scaling_law: { title: string; caption: string };
     bottleneck: { title: string; caption: string };
@@ -168,12 +137,5 @@ export type ContentDict = {
     license: string;
     last_updated_label: string;
     repo_label: string;
-  };
-  labels: {
-    source: string;
-    extrapolation: string;
-    cite_prefix: string;
-    technical_box_summary: string;
-    watts_unit: string;
   };
 };

@@ -1,45 +1,25 @@
-'use client';
-
-import { useLang } from '@/context/LangContext';
 import { LangToggle } from './LangToggle';
 
-export function Nav() {
-  const { content } = useLang();
-  const items = [
-    { id: 'intro', label: content.nav.intro },
-    { id: 'prereq', label: content.nav.prereq },
-    { id: 'pattern', label: content.nav.pattern },
-    { id: 'prior-art', label: content.nav.prior_art },
-    { id: 'milestones', label: content.nav.milestones },
-    { id: 'timeline', label: content.nav.timeline },
-    { id: 'charts', label: content.nav.charts },
-    { id: 'sources', label: content.nav.sources },
-  ];
+const items = [
+  ['intro', '들어가며'], ['timeline', '연대기'], ['milestones', '14단계'],
+  ['simulator', '시뮬레이터'], ['charts', '차트'], ['tech-boxes', '검산'], ['sources', '출처'],
+];
 
+export function Nav() {
   return (
-    <nav
-      aria-label="Primary"
-      className="sticky top-0 z-30 backdrop-blur bg-[rgba(10,10,11,0.75)] border-b border-[var(--border-soft)]"
-    >
-      <div className="wide-col flex items-center justify-between gap-3 py-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <LangToggle />
-          <a
-            href="#hero"
-            className="text-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] truncate"
-          >
-            cosmic-generator-at-2050
-          </a>
+    <nav className="site-nav" aria-label="본문 탐색">
+      <div className="shell">
+        <a className="wordmark" href="#hero" aria-label="Cosmic Generator at 2050 처음으로">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-36 16 16)" />
+            <circle cx="25" cy="8" r="2" fill="currentColor"/>
+          </svg>
+          <span>2lab.ai <i>/</i> HAL</span>
+        </a>
+        <div className="nav-links">
+          {items.map(([anchor, name]) => <a key={anchor} href={`#${anchor}`}>{name}</a>)}
         </div>
-        <ul className="hidden md:flex items-center gap-4 text-mono text-xs text-[var(--fg-muted)]">
-          {items.map((it) => (
-            <li key={it.id}>
-              <a href={`#${it.id}`} className="hover:text-[var(--accent)]">
-                {it.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <LangToggle />
       </div>
     </nav>
   );

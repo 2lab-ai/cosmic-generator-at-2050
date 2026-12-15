@@ -1,18 +1,13 @@
-'use client';
 
-import { useLang } from '@/context/LangContext';
+import { ko as content } from '@/content/ko';
 
 export function HAPrimer() {
-  const { content } = useLang();
   const primer = content.ha_primer;
 
   return (
-    <section id="ha-primer" aria-labelledby="ha-primer-title">
+    <div className="appendix-body">
       <div className="prose-col">
-        <div className="text-mono text-xs uppercase tracking-wider text-[var(--fg-dim)] mb-3">
-          §1.5 · HA Primer
-        </div>
-        <h2 id="ha-primer-title">{primer.title}</h2>
+
         <p className="mt-4">{primer.lede}</p>
       </div>
 
@@ -91,6 +86,6 @@ export function HAPrimer() {
       <div className="prose-col mt-10">
         <p>{primer.closing}</p>
       </div>
-    </section>
+    </div>
   );
 }

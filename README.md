@@ -1,18 +1,17 @@
-# cosmic-generator-at-2050
+# Cosmic Generator at 2050
 
-A speculative-but-sourced landing page for the 30-year HAL roadmap (2026 → 2056),
-hosted at `https://2lab.ai/cosmic-generator-at-2050/`.
+[Read the Korean essay](https://cosmic-generator-at-2050.vercel.app/) · [Try the simulator](https://cosmic-generator-at-2050.vercel.app/#simulator)
 
-- Speculative — the post-2030 scenarios are extrapolation, not prediction.
-- Sourced — every quantitative number carries a `source` / `extrapolation`
-  label and a `citation_key` that maps back to one of the six HAL papers.
-- Author's primary language is Korean. English is an intentional skeleton
-  placeholder ("Coming soon") to keep layout stable under the KO/EN toggle
-  without shipping low-quality translations.
+How far can an AI act on its own while an approval is in transit? Start with
+a 20-minute round trip to Mars, then follow nine chapters from 2026 to 2056.
+The page includes a short English abstract.
 
-## Source papers (SSOT)
+## Evidence and assumptions
 
-All numerical claims on this page trace back to:
+The six HAL papers inform the essay. Integer-level resource estimates come
+from L4 Table 3.3. Intermediate levels, the chronology and the narrative
+are author scenarios. The 2056 epilogue is fiction. See the calculation
+notes and the source index for unit conversions and disagreements with L4.
 
 - **L1** — Hierarchical Abstraction is All You Need: Continual AI Consciousness through Sleep-Wake Cycles
 - **L3A** — A Backpropagation Approach to Multi-Level AI Orchestration (Agent-Neural Isomorphism)
@@ -21,121 +20,44 @@ All numerical claims on this page trace back to:
 - **L5** — Hierarchical Abstraction is Emergence (Field-Theoretic Framework)
 - **ROADMAP** — HAL Implementation Roadmap 2025–2028
 
-Permalinks live in `src/data/sources.ts` and the citation matrix in
-`src/data/citations.ts`. The timeline baseline is 2026-04-18.
+## Editing
 
-## Stack
+- `src/content/journey.ts` contains the chapters and transitions.
+- `src/content/ko.ts` contains the introduction, explanatory notes and chart text.
+- `src/content/en.ts` contains the abstract.
+- `src/data/sources.ts` pins paper revisions. `src/data/citations.ts` maps citations to sections.
+- `src/data/energy-scaling.ts` feeds the power chart and the integer rows of `src/data/cluster-milestones.ts`.
+- `src/data/scenario-model.ts` calculates when both power and installed hardware reach the next level. The default scenario starts at HAL7 in 2045 and reaches HAL9 resources around 2062.1. Changing the exponent changes relative throughput. Human review time affects the number of completed approvals per day.
 
-- Next.js 14 (App Router) with `output: 'export'` static export
-- TypeScript strict, React 18
-- Tailwind CSS + a small custom design system in `src/app/globals.css`
-- Recharts for the 5 charts (all typed, `'use client'`)
-- No analytics, no external fonts fetched at build time (system fallbacks)
+## Local development
 
-## Layout
+Use Node.js 20 and pnpm 9 to match CI.
 
-```
-src/
-  app/
-    layout.tsx        # LangProvider, DisclaimerBanner, ReadingProgress, Nav
-    page.tsx          # 10 sections wired in order
-    globals.css       # palette + typography + data-table + tech-box styles
-  content/
-    ko.ts             # 1st-language copy (primary)
-    en.ts             # skeleton placeholder, same shape
-  context/
-    LangContext.tsx   # localStorage-persisted KO/EN toggle
-  data/
-    cluster-milestones.ts  # 14 rows, HAL0 1.4 kW → HAL9 1.2 EW
-    energy-scaling.ts      # 10 rows with 68% CI
-    ha-timeline.ts         # 9 human HA epochs (stone tools → LLM)
-    scaling-law.ts         # I = α·E^0.73, α = (2.3 ± 0.4)×10⁻³
-    bottlenecks.ts         # 3 axes × 11 years
-    sources.ts             # 6 papers + DOIs + permalinks
-    citations.ts           # citation_key → paper / section / anchor / label
-  types/
-    content.ts             # ContentDict shape (KO/EN must match)
-    data.ts                # quantitative typed interfaces
-  components/
-    Hero, Intro, Pattern, PriorArt, ClusterMilestones
-    TimelineBlock, Sources, Footer
-    CitationBadge, LabelBadge, ExpandableBox
-    Nav, LangToggle, DisclaimerBanner, ReadingProgress
-    Charts/
-      HACompressionChart.tsx
-      MilestonesChart.tsx
-      EnergyPerHALChart.tsx
-      ScalingLawChart.tsx
-      BottleneckChart.tsx
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Build
+To check the model and serve the production export locally, run
 
-```bash
-pnpm install
-pnpm lint     # eslint clean
-pnpm build    # Next.js static export → out/
-```
-
-`next.config.js` pins:
-
-```js
-const basePath = '/cosmic-generator-at-2050';
-module.exports = {
-  output: 'export',
-  basePath,
-  assetPrefix: basePath + '/',
-  images: { unoptimized: true },
-  trailingSlash: true,
-};
-```
-
-## Deploy
-
-### Plain static reverse-proxy (nginx under 2lab.ai)
-
-Serve the `out/` directory at the `/cosmic-generator-at-2050/` path. Example:
-
-```nginx
-location /cosmic-generator-at-2050/ {
-  alias /var/www/2lab.ai/cosmic-generator-at-2050/;
-  try_files $uri $uri/index.html =404;
-  add_header Cache-Control "public, max-age=300";
-}
-```
-
-Deploy script idea:
-
-```bash
+```sh
+pnpm test
+pnpm exec tsc --noEmit
+pnpm lint
 pnpm build
-rsync -az --delete out/ deploy@host:/var/www/2lab.ai/cosmic-generator-at-2050/
+python3 -m http.server 8765 --directory out
 ```
 
-### Vercel
+Open <http://127.0.0.1:8765/>. Check that a 20-minute trip with 6-minute
+updates yields three revisions. Set the round trip to 18 minutes and
+expect two. An update simultaneous with the reply is excluded.
 
-This project can also deploy as-is to Vercel with `basePath` set. Map the
-project's production domain to `2lab.ai` and use a rewrite to mount it
-under `/cosmic-generator-at-2050/*`, or deploy it as a standalone subdomain
-and keep the basePath on the reverse-proxy side.
+## Deployment
 
-## Local smoke test of the static export
-
-```bash
-pnpm build
-mkdir -p _served/cosmic-generator-at-2050
-cp -r out/. _served/cosmic-generator-at-2050/
-python3 -m http.server 8765 --directory _served
-# → http://127.0.0.1:8765/cosmic-generator-at-2050/
-```
-
-Expected: `index: 200`, CSS/JS chunks under `_next/static/...` also 200.
-
-## Disclaimer
-
-Nothing on this page is a prediction. The page is an extrapolation from six
-papers. The post-2030 section explicitly marks itself as `extrapolation`
-via the amber label. See also the sticky disclaimer banner at the top of
-the page.
+The Next.js app builds a static export. The Vercel Deploy workflow publishes
+previews for pull requests and deploys pushes to `main` to production.
+Leave `NEXT_PUBLIC_BASE_PATH` unset for the root deployment. For an optional
+subpath build, set it to `/cosmic-generator-at-2050` at build time.
 
 ## License
 

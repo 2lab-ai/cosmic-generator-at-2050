@@ -1,18 +1,14 @@
-'use client';
 
-import { useLang } from '@/context/LangContext';
+import { CiteBadge } from './CitationBadge';
+import { ko as content } from '@/content/ko';
 
 export function Prereq() {
-  const { content } = useLang();
   const prereq = content.prereq;
 
   return (
-    <section id="prereq" aria-labelledby="prereq-title">
+    <div className="appendix-body">
       <div className="prose-col">
-        <div className="text-mono text-xs uppercase tracking-wider text-[var(--fg-dim)] mb-3">
-          §1.6 · Prereq
-        </div>
-        <h2 id="prereq-title">{prereq.title}</h2>
+
         <p className="mt-4">{prereq.intro}</p>
       </div>
 
@@ -37,13 +33,13 @@ export function Prereq() {
               </div>
               {card.citation_key && (
                 <div className="mt-3">
-                  <span className="cite">{card.citation_key}</span>
+                  <CiteBadge citationKey={card.citation_key} />
                 </div>
               )}
             </div>
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

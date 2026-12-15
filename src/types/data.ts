@@ -6,9 +6,6 @@ export type ClusterMilestone = {
   year: number;
   power_watts: number;
   deliverable_ko: string;
-  deliverable_en?: string;
-  biological_equiv_ko: string;
-  source_paper: string;
   citation_key: string;
   label: SourceLabel;
 };
@@ -27,13 +24,6 @@ export type EnergyPoint = {
   hal0_count: number;
   power_watts: number;
   ci68_watts: number;
-  biological_ko: string;
-  citation_key: string;
-};
-
-export type ScalingPoint = {
-  energy_w: number;
-  intelligence: number;
   citation_key: string;
 };
 

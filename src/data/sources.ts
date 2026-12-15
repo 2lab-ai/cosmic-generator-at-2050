@@ -1,6 +1,6 @@
 import type { SourceEntry } from '@/types/data';
 
-const PERMALINK_BASE = 'https://github.com/labforadvancedstudy/paper/blob/main/HAL/';
+const PERMALINK_BASE = 'https://github.com/labforadvancedstudy/paper/blob/ee2173f1ce815a59964ec2205c9e5fd665b533e4/HAL/';
 
 export const sources: SourceEntry[] = [
   {
@@ -45,4 +45,16 @@ export const sources: SourceEntry[] = [
     file: 'HAL_Implementation_Roadmap_2025_2028.md',
     permalink: PERMALINK_BASE + 'HAL_Implementation_Roadmap_2025_2028.md',
   },
+];
+
+export const references = [
+  {key: 'IAU', title: '국제천문연맹 · 태양 광도와 일사량, 2015 결의 B3', permalink:'https://www.iau.org/static/resolutions/IAU2015_English.pdf#page=7'},
+  {key: 'Moon', title: 'NASA · 빛이 달에서 지구까지 오는 시간', permalink:'https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/'},
+  {key: 'Mars', title: 'NASA · 화성 임무의 통신 지연과 단절', permalink:'https://ntrs.nasa.gov/citations/20220013418'},
+  {key: '2hal9', title: '2hal9 · 자기 조직화 측정표', permalink:'https://github.com/2lab-ai/2hal9#readme'},
+  {key: 'Sleep', title: '수면·각성 실험 · 구현 및 측정 현황', permalink:'https://github.com/labforadvancedstudy/hal-sleep-wake#readme'},
+  {key: 'Energy', title: '전력 모형 재현 코드 · 공개 현황', permalink:'https://github.com/labforadvancedstudy/hal9-energy-scaling#readme'},
+  {key: 'Inputs', title: '도표 입력값 · 연도별 시나리오', permalink:'https://github.com/2lab-ai/cosmic-generator-at-2050/blob/main/src/data/bottlenecks.ts'},
+  {key: 'History', title: '역사적 사건을 고른 기준 연대', permalink:'https://github.com/2lab-ai/cosmic-generator-at-2050/blob/main/src/data/ha-timeline.ts'},
+  {key: 'Sizes', title: '중간 단계의 전력과 장비 수', permalink:'https://github.com/2lab-ai/cosmic-generator-at-2050/blob/main/src/data/cluster-milestones.ts'},
 ];
