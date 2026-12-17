@@ -11,7 +11,7 @@ export function Sources() {
       <p className="mt-4 max-w-[720px]">{ko.sources.intro}</p>
       <h3>HAL 연구 문서 · Jihyuk Im, Claude Opus 4</h3>
       <ul className="papers">
-        {sources.map(s => <li key={s.key}><a href={s.permalink}><b>{s.key}</b><span>{s.title} ↗</span></a></li>)}
+        {sources.map(s => <li key={s.key}><a href={s.permalink}><b>{s.key}</b><span lang="en">{s.title} ↗</span></a></li>)}
       </ul>
       <h3>비교 자료와 실험 코드</h3>
       <ul className="papers">
