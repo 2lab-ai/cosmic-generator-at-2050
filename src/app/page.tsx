@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { article } from './metadata';
 import { ko as content } from '@/content/ko';
 import { Hero } from '@/components/Hero';
 import { Intro } from '@/components/Intro';
@@ -17,6 +18,8 @@ import { EnergyPerHALChart } from '@/components/Charts/EnergyPerHALChart';
 import { ScalingLawChart } from '@/components/Charts/ScalingLawChart';
 import { BottleneckChart } from '@/components/Charts/BottleneckChart';
 
+export { metadata } from './metadata';
+
 const charts = [
   [content.charts_section.energy_per_hal, EnergyPerHALChart, 'L4.T3.3.HAL0'],
   [content.charts_section.scaling_law, ScalingLawChart, 'L4.S1.1'],
@@ -26,7 +29,11 @@ const charts = [
 export default function Home() {
   return (
     <>
-      <main>
+      <main id="essay" aria-labelledby="book-title">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }}
+        />
         <Hero />
         <Intro />
         <section id="timeline" aria-labelledby="timeline-title">

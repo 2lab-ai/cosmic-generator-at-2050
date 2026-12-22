@@ -1,11 +1,14 @@
 import type { ContentDict } from '@/types/content';
 import { journey, transitions } from './journey';
 
+export const author = 'Jihyuk Im';
+export const publisher = { name: '2lab.ai', url: 'https://2lab.ai/' };
+
 export const ko: ContentDict = {
   meta: {
     title: 'Cosmic Generator at 2050',
     subtitle: '계층적 추상화로 읽는 AI와 문명의 30년',
-    author_line: 'Jihyuk Im · 2lab.ai · with Zhuge',
+    author_line: `${author} · ${publisher.name} · with Zhuge`,
     publish_date: '2026-04-18',
     last_updated: '2026-12-15',
   },
@@ -119,7 +122,7 @@ export const ko: ContentDict = {
     matrix_intro: '각 항목을 누르면 원문이나 시나리오의 입력값을 확인할 수 있다.',
   },
   footer: {
-    authors: 'Jihyuk Im · Zhuge (assistant)', org: '2ˡᵃᵇ.ai', license: 'MIT License',
+    authors: `${author} · Zhuge (assistant)`, org: '2ˡᵃᵇ.ai', license: 'MIT License',
     last_updated_label: '마지막 개정', repo_label: '프로젝트',
   },
 };

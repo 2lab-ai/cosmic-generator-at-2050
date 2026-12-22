@@ -74,7 +74,11 @@ export function Hero() {
             <a href="#simulator">가정 바꾸기</a>
             <a href="#sources">근거 확인</a>
           </div>
-          <p className="byline">{ko.meta.author_line}<br />2026. 04. 18. 발행　/　2026. 12. 15. 개정</p>
+          <p className="byline">
+            <span lang="en">{ko.meta.author_line}</span><br />
+            <time dateTime={ko.meta.publish_date}>{ko.meta.publish_date.replaceAll('-', '. ')}.</time> 발행　/{'　'}
+            <time dateTime={ko.meta.last_updated}>{ko.meta.last_updated.replaceAll('-', '. ')}.</time> 개정
+          </p>
         </div>
         <figure className="mars-lab" aria-label="지구와 화성의 왕복 통신 사고실험">
           <div className="lab-top"><span>2050　/　지구와 화성</span><button onClick={() => {setRtt(20); setPeriod(6);}}>초기화</button></div>

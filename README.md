@@ -45,6 +45,7 @@ pnpm test
 pnpm exec tsc --noEmit
 pnpm lint
 pnpm build
+node --test tests/export.test.mjs
 python3 -m http.server 8765 --directory out
 ```
 
