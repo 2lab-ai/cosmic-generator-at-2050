@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   authors: [{ name: author }],
   publisher: publisher.name,
   alternates: { canonical },
+  // Site ownership for Google and Bing. Both re-check the live page, so keep them.
+  verification: {
+    google: 'Zrs0cRF5nTGnzd-AVZz7n6b7LJTe6omL89xILBsyaH8',
+    other: { 'msvalidate.01': 'E31F0F98AFF0BAAB227F708123FB8700' },
+  },
   openGraph: {
     type: 'article',
     url: canonical,
