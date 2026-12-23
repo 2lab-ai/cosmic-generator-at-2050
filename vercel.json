@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/naver03561272903413553db5a3a79492dfb9.html",
+      "destination": "/naver03561272903413553db5a3a79492dfb9/"
+    }
+  ]
+}
